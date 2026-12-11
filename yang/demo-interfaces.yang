@@ -1,0 +1,35 @@
+module demo-interfaces {
+  yang-version 1.1;
+  namespace "urn:example:demo-interfaces";
+  prefix di;
+
+  organization "NMS Course Project";
+  description
+    "A small educational YANG model for demonstrating interface
+     configuration through RESTCONF-style HTTP resources.";
+
+  revision 2026-12-11 {
+    description "Initial course-project model.";
+  }
+
+  container interfaces {
+    description "Container for interface entries.";
+
+    list interface {
+      key "name";
+      description "A network interface identified by its name.";
+
+      leaf name {
+        type string {
+          length "1..64";
+        }
+        description "Unique interface name.";
+      }
+
+      leaf description {
+        type string;
+        description "Human-readable interface description.";
+      }
+    }
+  }
+}
